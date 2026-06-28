@@ -5,13 +5,16 @@ const fs = require("fs");
 const multer = require("multer");
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 const productsFile = path.join(__dirname, "database", "products.json");
 const usersFile = path.join(__dirname, "database", "users.json");
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
