@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>MoO:D 관리자</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <script>
+    if (localStorage.getItem("isAdmin") !== "true") {
+      alert("관리자 로그인이 필요합니다");
+      location.href = "/login.html";
+    }
+  </script>
+
+  <header>
+    <h1>MoO:D Admin</h1>
+    <nav>
+      <a href="/index.html">홈</a>
+      <a href="#" onclick="logout()">로그아웃</a>
+    </nav>
+  </header>
+
+  <div class="admin-box">
+    <h2>상품 등록</h2>
+
+    <input id="name" placeholder="상품명">
+    <input id="price" placeholder="가격">
+    <input id="image" type="file" accept="image/*">
+    <textarea id="description" placeholder="상품 설명"></textarea>
+
+    <button onclick="addProduct()">상품 등록</button>
+  </div>
+
+  <section class="products">
+    <h2>등록된 상품</h2>
+    <div class="product-list" id="adminProductList"></div>
+  </section>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

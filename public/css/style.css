@@ -1,0 +1,189 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: white;
+}
+
+header {
+  height: 70px;
+  padding: 0 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #111;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 15px;
+}
+
+.hero {
+  height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero h2 {
+  font-size: 70px;
+  margin: 0;
+}
+
+.hero p {
+  font-size: 22px;
+  margin-top: 20px;
+}
+
+.products {
+  background: white;
+  color: #111;
+  padding: 80px 50px;
+  text-align: center;
+}
+
+.products h2 {
+  font-size: 40px;
+  margin-bottom: 40px;
+}
+
+.product-list {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.product-card {
+  width: 300px;
+  background: #f5f5f5;
+  padding: 20px;
+}
+
+.product-img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  background: #ddd;
+}
+
+.product-card h3 {
+  font-size: 22px;
+}
+
+.product-card p {
+  font-size: 16px;
+}
+
+button {
+  padding: 14px 25px;
+  border: none;
+  background: #111;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.admin-box {
+  width: 420px;
+  margin: 100px auto;
+  background: white;
+  color: #111;
+  padding: 30px;
+}
+
+.admin-box h2 {
+  text-align: center;
+}
+
+.admin-box input,
+.admin-box textarea {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-sizing: border-box;
+}
+
+.admin-box textarea {
+  height: 100px;
+  resize: none;
+}
+
+.detail {
+  background: white;
+  color: #111;
+  min-height: 80vh;
+  padding: 80px;
+  display: flex;
+  gap: 60px;
+  justify-content: center;
+}
+
+.detail-img {
+  width: 450px;
+  height: 550px;
+  object-fit: cover;
+  background: #eee;
+}
+
+.detail-info {
+  width: 400px;
+}
+
+.detail-info h2 {
+  font-size: 36px;
+}
+
+.detail-info select {
+  width: 100%;
+  padding: 15px;
+  margin: 30px 0;
+}
+
+.cart-page {
+  background: white;
+  color: #111;
+  min-height: 80vh;
+  padding: 80px;
+}
+
+.cart-page h2 {
+  text-align: center;
+  font-size: 40px;
+}
+
+.cart-item {
+  display: flex;
+  gap: 30px;
+  max-width: 800px;
+  margin: 20px auto;
+  background: #f5f5f5;
+  padding: 20px;
+}
+
+.cart-item img {
+  width: 150px;
+  height: 180px;
+  object-fit: cover;
+}
+
+.cart-total {
+  text-align: center;
+  margin-top: 40px;
+}
+
+#quantity {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}

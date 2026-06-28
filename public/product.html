@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>상품 상세 | MoO:D</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>MoO:D</h1>
+    <nav>
+      <a href="/index.html">홈</a>
+      <a href="/login.html">로그인</a>
+      <a href="/cart.html">장바구니</a>
+    </nav>
+  </header>
+
+  <section class="detail">
+    <img id="productImage" class="detail-img">
+    <div class="detail-info">
+      <h2 id="productName"></h2>
+      <p id="productPrice"></p>
+      <p id="productDescription"></p>
+
+      <select>
+        <option>사이즈 선택</option>
+        <option>S</option>
+        <option>M</option>
+        <option>L</option>
+        <option>XL</option>
+      </select>
+
+      <input id="quantity" type="number" value="1" min="1">
+<button onclick="addToCart()">장바구니 담기</button>
+
+    </div>
+
+  </section>
+
+  <script src="/js/product.js"></script>
+</body>
+</html>
