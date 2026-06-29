@@ -66,3 +66,41 @@ function logout() {
 }
 
 loadAdminProducts();
+
+function loadOrders() {
+  fetch("/api/orders")
+    .then(res => res.json())
+    .then(orders => {
+      const orderList = document.getElementById("orderList");
+
+      if (!orderList) return;
+
+      if (orders.length === 0) {
+        orderList.innerHTML = "<p>주문 없음</p>";
+        return;
+      }
+
+      orderList.innerHTML = orders.map(order => {
+        return `
+          <div class="order-box">
+            <h3>주문번호: ${order.id}</h3>
+            <p>주문자: ${order.user.name}</p>
+            <p>전화번호: ${order.user.phone}</p>
+            <p>주소: ${order.user.address}</p>
+
+            <ul>
+              ${order.cart.map(item => `
+                <li>
+                  ${item.name} / ${item.size} / ${item.quantity}개
+                </li>
+              `).join("")}
+            </ul>
+
+            <hr>
+          </div>
+        `;
+      }).join("");
+    });
+}
+
+loadOrders();

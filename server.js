@@ -9,6 +9,7 @@ const PORT = process.env.PORT || 3000;
 
 const productsFile = path.join(__dirname, "database", "products.json");
 const usersFile = path.join(__dirname, "database", "users.json");
+const ordersFile = path.join(__dirname, "database", "orders.json");
 
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
@@ -44,6 +45,15 @@ function readUsers() {
 
 function saveUsers(users) {
   fs.writeFileSync(usersFile, JSON.stringify(users, null, 2));
+}
+
+function readOrders() {
+  const data = fs.readFileSync(ordersFile, "utf-8");
+  return JSON.parse(data);
+}
+
+function saveOrders(orders) {
+  fs.writeFileSync(ordersFile, JSON.stringify(orders, null, 2));
 }
 
 app.post("/api/signup", (req, res) => {
@@ -150,6 +160,32 @@ app.delete("/api/products/:id", (req, res) => {
   saveProducts(products);
 
   res.json({ message: "상품 삭제 완료" });
+});
+
+app.post("/api/orders", (req, res) => {
+  const { user, cart } = req.body;
+
+  const orders = readOrders();
+
+  const newOrder = {
+    id: Date.now(),
+    user,
+    cart,
+    createdAt: new Date()
+  };
+
+  orders.push(newOrder);
+  saveOrders(orders);
+
+  res.json({
+    success: true,
+    message: "주문 완료"
+  });
+});
+
+app.get("/api/orders", (req, res) => {
+  const orders = readOrders();
+  res.json(orders);
 });
 
 app.listen(PORT, "0.0.0.0", () => {

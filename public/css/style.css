@@ -187,3 +187,37 @@ button {
   margin-bottom: 20px;
   box-sizing: border-box;
 }
+
+.cart-info {
+  text-align: left;
+}
+
+.quantity-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.quantity-box button {
+  width: 35px;
+  height: 35px;
+  padding: 0;
+}
+
+.quantity-box span {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.order-box {
+  border: 1px solid #ddd;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 10px;
+  background: #f8f8f8;
+}
+
+.order-box ul {
+  padding-left: 20px;
+}
